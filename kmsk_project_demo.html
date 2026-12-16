@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090807">
+<title>KMSK PROJECT</title>
+<style>
+:root{--gold:#e8c477;--gold2:#a97832;--bg:#090807;--panel:#151311;--line:#59452a;--muted:#b9ad9a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#302314 0,#100d09 38%,#070707 100%);color:#f8f3e9;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}.app{max-width:760px;margin:auto;padding:18px 16px 94px}
+.hero{position:relative;overflow:hidden;border:1px solid #6c512b;border-radius:22px;padding:27px 20px 24px;text-align:center;background:linear-gradient(145deg,#21180d,#090909 65%);box-shadow:0 12px 40px #0009}
+.hero:before,.hero:after{content:"";position:absolute;width:260px;height:90px;border:1px solid #b98b43;transform:rotate(-18deg);border-radius:50%;opacity:.35;left:-85px;top:125px}.hero:after{left:auto;right:-100px;top:20px}
+.cap{font-size:48px;filter:drop-shadow(0 5px 12px #c28b35)}.brand{font-weight:900;letter-spacing:1px;font-size:clamp(34px,8vw,52px);line-height:1}.brand span{display:block;color:var(--gold);font-size:.77em}.sub{color:#d5c9b5;margin-top:12px;font-size:14px}.online{display:inline-flex;align-items:center;gap:7px;border:1px solid #554226;border-radius:30px;padding:8px 14px;margin-top:17px;color:#e8dcc5;font-size:13px}.dot{width:8px;height:8px;border-radius:50%;background:#48d38a;box-shadow:0 0 10px #48d38a}
+.slogan{margin:18px auto 0;border:1px solid #6c512b;border-radius:30px;padding:11px 15px;max-width:360px;color:#f2dfb7;background:#120f0b}
+.section{margin-top:20px;padding:18px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#171513,#0d0c0b)}
+h2{font-size:22px;margin:0 0 15px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.service{min-height:112px;text-align:left;border:1px solid #55432c;border-radius:17px;background:linear-gradient(145deg,#28231c,#11100e);color:#fff;padding:14px 12px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:.15s}
+.service:active{transform:scale(.98);border-color:var(--gold)}.emoji{font-size:31px;filter:drop-shadow(0 3px 6px #d9a64b66)}.service strong{display:block;font-size:15px}.price{display:block;color:var(--gold);font-size:14px;margin-top:7px}
+.steps{display:grid;gap:12px}.step{display:flex;gap:12px;align-items:center;color:#ddd2c0}.num{flex:0 0 27px;height:27px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffe4a0,#a8752d);color:#21170a;font-weight:900}
+.primary{width:100%;margin-top:18px;border:0;border-radius:17px;padding:17px;background:linear-gradient(100deg,#f6d995,#c18b3b);color:#1b1308;font-weight:900;font-size:18px;box-shadow:0 8px 24px #c28b3533;cursor:pointer}
+.nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:#11100ff2;border-top:1px solid #493820;backdrop-filter:blur(14px);padding:10px 6px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.nav button{flex:1;max-width:180px;border:0;background:none;color:#a9a39a;font-size:12px;padding:5px 2px;cursor:pointer}.nav button b{display:block;font-size:21px;margin-bottom:3px}.nav button.active{color:var(--gold)}
+.page{display:none}.page.active{display:block}
+.product{border:1px solid #59452a;border-radius:15px;padding:14px;margin:10px 0;background:#171411}.product p{color:var(--muted);font-size:14px;line-height:1.45}.smallbtn{border:1px solid var(--gold2);color:var(--gold);background:#1b160f;border-radius:10px;padding:10px 13px;cursor:pointer}
+label{display:block;color:#e9d8b8;font-size:13px;margin:12px 0 6px}input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid #5b472d;background:#0e0d0b;color:#fff;outline:none}textarea{min-height:90px;resize:vertical}.hint{font-size:12px;color:#b9ad9a;line-height:1.5}.empty{color:var(--muted);text-align:center;padding:24px 8px}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;justify-content:center;z-index:10;padding:12px}.modal.show{display:flex}.modalbox{width:100%;max-width:600px;max-height:90vh;overflow:auto;background:#15120e;border:1px solid #806137;border-radius:22px;padding:20px}.modalhead{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:none;color:#fff;font-size:25px;cursor:pointer}
+footer{text-align:center;color:#8f8577;font-size:11px;margin:22px 0}
+@media(min-width:600px){.app{padding-top:28px}.hero{padding:42px}.service{min-height:130px}.emoji{font-size:38px}}
+</style>
+</head>
+<body>
+<main class="app">
+<section id="home" class="page active">
+ <header class="hero">
+  <div class="cap">🎓</div><div class="brand">KMSK <span>PROJECT</span></div>
+  <div class="sub">Учебные материалы · Комсомольск · Хабаровск</div>
+  <div class="online"><i class="dot"></i> Онлайн</div>
+  <div class="slogan">⭐ Быстро. Качественно. Надёжно.</div>
+ </header>
+ <section class="section"><h2>Выберите услугу</h2><div class="grid" id="services"></div></section>
+ <section class="section"><h2>ⓘ Как оформить заказ?</h2><div class="steps">
+  <div class="step"><span class="num">1</span>Выберите услугу</div>
+  <div class="step"><span class="num">2</span>Укажите тему и требования</div>
+  <div class="step"><span class="num">3</span>Согласуйте стоимость и сроки</div>
+  <div class="step"><span class="num">4</span>Получите материалы и поддержку</div>
+ </div></section>
+ <button class="primary" onclick="openOrder()">🛒 Оформить заказ　›</button>
+</section>
+<section id="orders" class="page">
+ <section class="section"><h2>Мои заказы</h2><div id="orderList" class="empty">Здесь будут отображаться ваши заявки, оформленные на этом устройстве.</div></section>
+</section>
+<section id="portfolio" class="page">
+ <section class="section"><h2>Портфолио</h2><p class="hint">Здесь можно разместить примеры оформления, шаблоны и демонстрационные материалы. Добавим твои примеры после запуска.</p></section>
+</section>
+<section id="contact" class="page">
+ <section class="section"><h2>Связь с нами</h2><p>Есть вопросы по заказу? Напиши нам в Telegram.</p><p class="hint">Контакт Telegram добавим после того, как ты сообщишь публичное имя своего бота или аккаунта.</p><button class="smallbtn" onclick="alert('Добавим ссылку на связь после настройки Telegram.')">Открыть связь</button></section>
+</section>
+<footer>KMSK PROJECT · Учебные материалы и помощь в подготовке</footer>
+</main>
+<nav class="nav">
+ <button class="active" onclick="showPage('home',this)"><b>⌂</b>Главная</button>
+ <button onclick="showPage('orders',this)"><b>▱</b>Мои заказы</button>
+ <button onclick="showPage('portfolio',this)"><b>☆</b>Портфолио</button>
+ <button onclick="showPage('contact',this)"><b>☏</b>Связь</button>
+</nav>
+<div class="modal" id="modal" onclick="if(event.target===this)closeOrder()"><div class="modalbox">
+ <div class="modalhead"><h2>Оформить заявку</h2><button class="close" onclick="closeOrder()">×</button></div>
+ <form id="orderForm">
+  <label>Услуга</label><select id="serviceSelect"></select>
+  <label>Ваше имя</label><input id="customer" required placeholder="Как к вам обращаться?">
+  <label>Тема и предмет</label><input id="topic" required placeholder="Например: история, тема проекта">
+  <label>Требования и сроки</label><textarea id="details" placeholder="Опишите задание, объём и желаемый срок"></textarea>
+  <p class="hint">Это демонстрационная форма: заявка сохранится на этом устройстве. После подключения Telegram настроим отправку заявок владельцу магазина.</p>
+  <button class="primary" type="submit">Отправить заявку</button>
+ </form>
+</div></div>
+<script>
+const items=[
+ ['📄','Проекты','от 500 ₽'],['📊','Презентации','от 400 ₽'],['📖','Рефераты','от 400 ₽'],
+ ['✒️','Курсовые','от 1 000 ₽'],['🎓','Дипломы','по запросу'],['🎙️','Подготовка к защите','от 1 000 ₽']
+];
+const services=document.getElementById('services'),select=document.getElementById('serviceSelect');
+items.forEach((x,i)=>{const b=document.createElement('button');b.className='service';b.innerHTML=`<span class="emoji">${x[0]}</span><span><strong>${x[1]}</strong><span class="price">${x[2]}</span></span>`;b.onclick=()=>openOrder(x[1]);services.appendChild(b);const o=document.createElement('option');o.textContent=x[1];o.value=x[1];select.appendChild(o)});
+function showPage(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');if(id==='orders')renderOrders()}
+function openOrder(name){if(name)select.value=name;document.getElementById('modal').classList.add('show')}
+function closeOrder(){document.getElementById('modal').classList.remove('show')}
+function getOrders(){try{return JSON.parse(localStorage.getItem('kmsk_orders')||'[]')}catch(e){return []}}
+function renderOrders(){const box=document.getElementById('orderList'),orders=getOrders();if(!orders.length){box.className='empty';box.textContent='Пока заявок нет.';return}box.className='';box.innerHTML=orders.map(o=>`<div class="product"><b>${escapeHtml(o.service)}</b><p>${escapeHtml(o.topic)} · ${escapeHtml(o.customer)}</p><span class="hint">Заявка сохранена на этом устройстве</span></div>`).join('')}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('orderForm').addEventListener('submit',e=>{e.preventDefault();const o={service:select.value,customer:document.getElementById('customer').value,topic:document.getElementById('topic').value,details:document.getElementById('details').value};const orders=getOrders();orders.unshift(o);localStorage.setItem('kmsk_orders',JSON.stringify(orders));closeOrder();e.target.reset();alert('Заявка сохранена в демонстрационной версии. После подключения Telegram настроим её отправку владельцу.');showPage('orders',document.querySelectorAll('.nav button')[1])});
+</script>
+</body></html>
