@@ -90,4 +90,42 @@ function renderOrders(){const box=document.getElementById('orderList'),orders=ge
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 document.getElementById('orderForm').addEventListener('submit',e=>{e.preventDefault();const o={service:select.value,customer:document.getElementById('customer').value,topic:document.getElementById('topic').value,details:document.getElementById('details').value};const orders=getOrders();orders.unshift(o);localStorage.setItem('kmsk_orders',JSON.stringify(orders));closeOrder();e.target.reset();alert('Заявка сохранена в демонстрационной версии. После подключения Telegram настроим её отправку владельцу.');showPage('orders',document.querySelectorAll('.nav button')[1])});
 </script>
+ 
+<script>
+const ORDER_API = "https://kmsk-orders.armolenkoddd.workers.dev/";
+
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.querySelector("form");
+  if (!form) return;
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const fields = [...form.querySelectorAll("input, textarea, select")];
+    const values = fields.map(field => field.value.trim());
+
+    const order = {
+      name: values[0] || "",
+      contact: values[1] || "",
+      service: values[2] || "",
+      details: values.slice(3).join("\n")
+    };
+
+    try {
+      const response = await fetch(ORDER_API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(order)
+      });
+
+      if (!response.ok) throw new Error("Ошибка отправки");
+
+      alert("Заказ отправлен менеджеру!");
+      form.reset();
+    } catch {
+      alert("Не удалось отправить заказ. Попробуй ещё раз.");
+    }
+  });
+});
+</script>
 </body></html>
