@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <title>KMSK PROJECT — учебные материалы и помощь</title>
+  <style>
+    :root{--bg:#090909;--panel:#151515;--gold:#d8b45a;--gold2:#f0d58b;--muted:#aaa;--line:#393124}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#f7f3e9;font-family:Arial,Helvetica,sans-serif;padding-bottom:82px}
+    .wrap{max-width:760px;margin:auto;padding:20px 16px}
+    header{text-align:center;padding:35px 12px 25px;background:radial-gradient(ellipse at top,#352a13 0%,#111 48%,#090909 78%)}
+    .cap{font-size:38px;margin-bottom:10px}
+    .brand{font-size:31px;letter-spacing:3px;font-weight:800;color:var(--gold2)}
+    .tag{color:#d5c9ad;margin-top:9px;font-size:14px}
+    .hero{border:1px solid var(--line);border-radius:18px;padding:24px 18px;margin:12px auto 22px;max-width:720px;background:linear-gradient(145deg,#191714,#101010)}
+    h1{font-size:25px;line-height:1.2;margin:0 0 12px}
+    h2{font-size:21px;color:var(--gold2);margin:28px 0 14px}
+    p{color:#c9c4b8;line-height:1.55}
+    .gold{color:var(--gold2)}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .tile{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px 14px;min-height:112px}
+    .tile .emoji{font-size:24px}
+    .tile strong{display:block;margin:10px 0 5px;color:#f6e8c4}
+    .tile small{color:var(--gold);font-size:13px}
+    .steps{display:grid;gap:10px}
+    .step{padding:14px;border:1px solid #30291d;border-radius:12px;background:#121212;color:#d5d0c5}
+    .step b{color:var(--gold2);margin-right:8px}
+    .cta{display:block;width:100%;border:0;border-radius:12px;padding:16px;background:linear-gradient(90deg,#b88e35,#f0d58b);color:#15110a;font-weight:800;font-size:16px;cursor:pointer}
+    .secondary{background:#24211a;color:var(--gold2);border:1px solid var(--line);margin-top:10px}
+    .notice{font-size:12px;color:#9e9789;text-align:center;margin-top:12px}
+    .section{display:none}
+    .section.active{display:block}
+    form{display:grid;gap:11px}
+    label{font-size:13px;color:#d8c99f}
+    input,select,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #4a402d;background:#0d0d0d;color:#fff;font-size:15px}
+    textarea{min-height:95px;resize:vertical}
+    .order-card{border:1px solid var(--line);background:#141414;padding:14px;border-radius:12px;margin:10px 0;color:#ddd}
+    .status{color:var(--gold);font-size:12px}
+    .nav{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid #3a3020;display:flex;justify-content:center;gap:0;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:10}
+    .nav button{flex:1;max-width:180px;background:none;border:0;color:#aaa;font-size:11px;padding:7px 3px;cursor:pointer}
+    .nav button span{display:block;font-size:19px;margin-bottom:4px}
+    .nav button.active{color:var(--gold2)}
+    .hidden{display:none}
+    @media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wrap{padding-top:28px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="cap">🎓</div>
+    <div class="brand">KMSK PROJECT</div>
+    <div class="tag">Учебные материалы · проекты · презентации</div>
+  </header>
+
+  <main class="wrap">
+    <section id="home" class="section active">
+      <div class="hero">
+        <h1>Помогаем подготовить учебную работу <span class="gold">понятно и аккуратно</span></h1>
+        <p>Примеры, шаблоны, оформление, консультации и помощь с подготовкой собственных работ.</p>
+        <button class="cta" onclick="showSection('order')">Оформить заявку</button>
+      </div>
+
+      <h2>Наши услуги</h2>
+      <div class="grid">
+        <div class="tile"><div class="emoji">📁</div><strong>Учебные проекты</strong><small>от 500 ₽</small></div>
+        <div class="tile"><div class="emoji">📊</div><strong>Презентации</strong><small>от 400 ₽</small></div>
+        <div class="tile"><div class="emoji">📝</div><strong>Доклады и рефераты</strong><small>от 400 ₽</small></div>
+        <div class="tile"><div class="emoji">📚</div><strong>Курсовые</strong><small>от 1 000 ₽</small></div>
+        <div class="tile"><div class="emoji">🎓</div><strong>Материалы к ВКР</strong><small>по запросу</small></div>
+        <div class="tile"><div class="emoji">🎤</div><strong>Подготовка к защите</strong><small>от 1 000 ₽</small></div>
+      </div>
+
+      <h2>Как оформить заявку</h2>
+      <div class="steps">
+        <div class="step"><b>01</b> Выберите нужную услугу.</div>
+        <div class="step"><b>02</b> Опишите тему, требования и срок.</div>
+        <div class="step"><b>03</b> Менеджер свяжется с вами для уточнения деталей.</div>
+      </div>
+      <button class="cta" style="margin-top:20px" onclick="showSection('order')">Оставить заявку</button>
+      <div class="notice">Стоимость и сроки менеджер подтвердит после обсуждения задачи.</div>
+    </section>
+
+    <section id="order" class="section">
+      <h2>Новая заявка</h2>
+      <p>Заполните форму — заявка отправится менеджеру KMSK PROJECT в Telegram.</p>
+      <form id="orderForm">
+        <div><label for="customer">Ваше имя *</label><input id="customer" name="name" required maxlength="100" placeholder="Как к вам обращаться?"></div>
+        <div><label for="contact">Ваш Telegram или телефон *</label><input id="contact" name="contact" required maxlength="150" placeholder="@username или номер телефона"></div>
+        <div><label for="service">Какая услуга нужна? *</label>
+          <select id="service" name="service" required>
+            <option value="">Выберите услугу</option>
+            <option>Учебный проект</option><option>Презентация</option><option>Доклад или реферат</option>
+            <option>Курсовая работа — консультация и помощь</option><option>Материалы к ВКР</option><option>Подготовка к защите</option><option>Другое</option>
+          </select>
+        </div>
+        <div><label for="details">Тема, требования и сроки</label><textarea id="details" name="details" maxlength="1000" placeholder="Кратко опишите задачу, требования и желаемый срок"></textarea></div>
+        <button class="cta" id="submitBtn" type="submit">Отправить заявку менеджеру</button>
+      </form>
+      <p class="notice">Не указывайте пароли и данные банковских карт.</p>
+      <div id="formMessage" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="orders" class="section">
+      <h2>Мои заявки</h2>
+      <p>Здесь на этом устройстве отображаются заявки, отправленные из этого браузера. Это не общий кабинет и не подтверждение оплаты.</p>
+      <div id="ordersList"></div>
+    </section>
+
+    <section id="portfolio" class="section">
+      <h2>Портфолио</h2>
+      <div class="hero"><p>Примеры оформления и работ добавим сюда позже.</p><p>Мы помогаем с подготовкой и оформлением учебных материалов, чтобы вы могли разобраться в теме и представить собственную работу.</p></div>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Контакты</h2>
+      <div class="hero"><p>Оставьте заявку через форму — менеджер свяжется с вами по указанному контакту.</p><button class="cta" onclick="showSection('order')">Связаться с менеджером</button></div>
+    </section>
+  </main>
+
+  <nav class="nav" aria-label="Основная навигация">
+    <button class="active" data-section="home" onclick="showSection('home')"><span>⌂</span>Главная</button>
+    <button data-section="orders" onclick="showSection('orders')"><span>▤</span>Мои заявки</button>
+    <button data-section="portfolio" onclick="showSection('portfolio')"><span>▣</span>Портфолио</button>
+    <button data-section="contact" onclick="showSection('contact')"><span>✉</span>Контакты</button>
+  </nav>
+
+  <script>
+    const ORDER_API = "https://kmsk-orders.armolenkoddd.workers.dev/";
+    const STORAGE_KEY = "kmsk_project_submitted_orders";
+
+    function showSection(id) {
+      document.querySelectorAll(".section").forEach(s => s.classList.toggle("active", s.id === id));
+      document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b.dataset.section === id));
+      if (id === "orders") renderOrders();
+      window.scrollTo({top: 0, behavior: "smooth"});
+    }
+
+    function getSavedOrders() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+      catch { return []; }
+    }
+
+    function renderOrders() {
+      const list = document.getElementById("ordersList");
+      const orders = getSavedOrders();
+      if (!orders.length) {
+        list.innerHTML = '<div class="order-card">Пока заявок с этого устройства нет.</div>';
+        return;
+      }
+      list.innerHTML = orders.map(o =>
+        `<div class="order-card"><b>${escapeHtml(o.service)}</b><br>${escapeHtml(o.createdAt)}<br><span class="status">Отправлено менеджеру</span></div>`
+      ).join("");
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, ch => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+      }[ch]));
+    }
+
+    document.getElementById("orderForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const button = document.getElementById("submitBtn");
+      const message = document.getElementById("formMessage");
+      const order = {
+        name: document.getElementById("customer").value.trim(),
+        contact: document.getElementById("contact").value.trim(),
+        service: document.getElementById("service").value,
+        details: document.getElementById("details").value.trim()
+      };
+
+      if (!order.name || !order.contact || !order.service) {
+        message.textContent = "Заполните обязательные поля.";
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "Отправляем…";
+      message.textContent = "";
+
+      try {
+        const response = await fetch(ORDER_API, {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify(order)
+        });
+        if (!response.ok) throw new Error("Сервер не принял заявку");
+
+        const saved = getSavedOrders();
+        saved.unshift({...order, createdAt: new Date().toLocaleString("ru-RU")});
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(saved.slice(0, 50)));
+        form.reset();
+        message.textContent = "Заявка отправлена менеджеру! Он свяжется с вами.";
+        message.style.color = "#f0d58b";
+      } catch (error) {
+        message.textContent = "Не удалось отправить заявку. Попробуйте позже или свяжитесь с менеджером другим способом.";
+        message.style.color = "#ffb3a7";
+      } finally {
+        button.disabled = false;
+        button.textContent = "Отправить заявку менеджеру";
+      }
+    });
+  </script>
+</body>
+</html>
